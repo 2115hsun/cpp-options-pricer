@@ -1,0 +1,31 @@
+# Build output
+build/
+_skbuild/
+dist/
+out/
+*.egg-info/
+CMakeFiles/
+CMakeCache.txt
+
+# Compiled
+*.pyd
+*.so
+*.dll
+*.lib
+*.exp
+*.obj
+*.o
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+
+# Editors / OS
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
