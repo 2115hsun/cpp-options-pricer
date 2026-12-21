@@ -1,0 +1,25 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.12"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "cpp-pricing-library"
+version = "0.1.0"
+description = "Option pricing library: C++ core with pybind11 bindings, checked against NumPy reference engines."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+dev = ["pytest", "scipy", "matplotlib", "jupyter"]
+
+[tool.scikit-build]
+minimum-version = "build-system.requires"
+build-dir = "build/{wheel_tag}"
+cmake.build-type = "Release"
+# The pure-Python reference engines ship alongside the compiled module.
+wheel.packages = ["python/pricer_ref"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
