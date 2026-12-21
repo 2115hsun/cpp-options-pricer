@@ -28,7 +28,13 @@ research/                                      notebooks and figures
 
 ## Build
 
-Coming in Phase 0: `pip install -e .` followed by `pytest`.
+Requires a C++17 compiler (MSVC Build Tools on Windows), Python 3.10+.
+
+```bash
+pip install pybind11 scikit-build-core cmake ninja numpy pytest
+pip install -e . --no-build-isolation   # rerun after changing any C++ file
+pytest
+```
 
 ## Roadmap
 
