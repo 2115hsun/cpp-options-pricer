@@ -35,7 +35,7 @@ def test_put_call_parity(T, K, sigma, r, S, call, put):
     put_option = EuropeanOption(strike=K, maturity=T, kind=OptionType.PUT)
     lhs = analytic.price(model, call_option, S) - analytic.price(model, put_option, S)
     rhs = S * 1 - K * exp(-r * T)  # q = 0, so e^{-qT} = 1
-    assert lhs == pytest.approx(rhs, abs=1e-4)
+    assert lhs == pytest.approx(rhs, abs=1e-10)
 
 
 def test_delta_futures_option():
@@ -47,8 +47,8 @@ def test_delta_futures_option():
     put_option = EuropeanOption(strike=100, maturity=0.5, kind=OptionType.PUT)
     call_delta = analytic.delta(model, call_option, 105)
     put_delta = analytic.delta(model, put_option, 105)
-    assert call_delta == pytest.approx(0.5946, abs=1e-10)
-    assert put_delta == pytest.approx(-0.3566, abs=1e-10)
+    assert call_delta == pytest.approx(0.5946, abs=1e-4)
+    assert put_delta == pytest.approx(-0.3566, abs=1e-4)
 
 
 def test_gamma_matches_central_difference():
