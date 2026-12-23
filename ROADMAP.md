@@ -25,7 +25,7 @@ Goal: the same three engines in C++, callable from Python.
 
 - [ ] C++ classes following the model/instrument/engine split, written fresh
 - [ ] `std::mt19937_64` for random numbers, Crank–Nicolson with a tridiagonal solver
-- [ ] Bindings in `bindings/module.cpp`
+- [ ] Bindings in `cpp/python_bindings.cpp`
 - [ ] Tests: C++ = Python = exact formula, for every batch
 - [ ] Benchmark: C++ MC vs. NumPy MC at equal paths
 
