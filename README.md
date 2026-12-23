@@ -18,12 +18,18 @@ next to each engine's numerical error.
 ## Layout
 
 ```
-include/pricer/{models,instruments,engines}/   C++ headers
-src/                                           C++ sources
-bindings/module.cpp                            pybind11 bindings
-python/pricer_ref/                             NumPy reference engines
-tests/                                         pytest
-research/                                      notebooks and figures
+cpp/                        the fast C++ library (import pricer)
+  models/                     market models: Black-Scholes, ...
+  instruments/                what is priced: European options, ...
+  engines/                    how it is priced: analytic, ...
+  util/                       shared math helpers
+  python_bindings.cpp         exposes the C++ code to Python
+python/pricer_ref/          the NumPy reference version (import pricer_ref)
+  models.py  instruments.py  engines/
+tests/
+  test_python_*.py            check the NumPy version
+  test_cpp_matches_python.py  check C++ against NumPy
+research/                   notebooks and figures
 ```
 
 ## Build
