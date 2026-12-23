@@ -13,6 +13,7 @@ find_package(pybind11 CONFIG REQUIRED)
 # Add each new .cpp file to this list.
 add_library(pricer_core STATIC
     cpp/engines/analytic.cpp
+    cpp/engines/monte_carlo.cpp
 )
 target_include_directories(pricer_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/cpp)
 

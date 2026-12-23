@@ -1,9 +1,17 @@
 // pybind11 bindings: everything Python can see from the C++ core is declared here.
 #include <pybind11/pybind11.h>
+#include <pybind11/stl.h>   // converts std::vector to a Python list
+
+#include <cstddef>
+#include <cstdint>
+#include <vector>
 
 #include "engines/analytic.hpp"
+#include "engines/monte_carlo.hpp"
 #include "instruments/european.hpp"
 #include "models/black_scholes.hpp"
+#include "models/interfaces.hpp"
+#include "util/random.hpp"
 #include "version.hpp"
 
 namespace py = pybind11;
@@ -15,7 +23,8 @@ PYBIND11_MODULE(pricer, m)
 
     // ---- Models --------------------------------------------------------
     // Worked example: a C++ class with a constructor and read-only properties.
-    py::class_<pricer::BlackScholes>(m, "BlackScholes")
+    py::class_<pricer::PathModel>(m, "PathModel");   // so Python knows BlackScholes is a PathModel
+    py::class_<pricer::BlackScholes, pricer::PathModel>(m, "BlackScholes")
         .def(py::init<double, double, double>(), py::arg("r"), py::arg("q"), py::arg("sigma"))
         .def_property_readonly("r", &pricer::BlackScholes::r) // Read-only property for r
         .def_property_readonly("q", &pricer::BlackScholes::q) // Read-only property for q
@@ -46,4 +55,26 @@ PYBIND11_MODULE(pricer, m)
     m.def("analytic_gamma", &pricer::analytic::gamma,
           py::arg("model"), py::arg("option"), py::arg("spot"),
           "Black-Scholes closed-form gamma.");
+
+    py::class_<pricer::MCResult>(m, "MCResult")
+        .def_readonly("price", &pricer::MCResult::price)
+        .def_readonly("std_error", &pricer::MCResult::std_error)
+        .def_readonly("n_paths", &pricer::MCResult::n_paths);
+
+    py::class_<pricer::MonteCarloEngine>(m, "MonteCarloEngine")
+        .def(py::init<std::size_t, std::size_t, std::uint64_t, bool>(),
+             py::arg("n_paths"), py::arg("n_steps") = 1, py::arg("seed") = 0, py::arg("antithetic") = true)
+        .def("price", &pricer::MonteCarloEngine::price,
+             py::arg("model"), py::arg("option"), py::arg("spot"));
+
+    // ---- Random numbers (exposed so the tests can check them) ----------
+    m.def("normal_draws",
+          [](std::uint64_t seed, std::size_t n) {
+              pricer::RandomSource rng(seed);
+              std::vector<double> draws(n);
+              for (double& z : draws) z = rng.normal();
+              return draws;
+          },
+          py::arg("seed"), py::arg("n"),
+          "n standard normal draws from a given seed.");
 }

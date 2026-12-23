@@ -2,12 +2,16 @@
 // Mirrors pricer_ref.models.BlackScholes.
 #pragma once
 
+#include <cmath>
+#include <cstddef>
 #include <stdexcept>
 #include <string>
 
+#include "models/interfaces.hpp"
+
 namespace pricer {
 
-class BlackScholes
+class BlackScholes : public PathModel
 {
 public:
     BlackScholes(double r, double q, double sigma)
@@ -18,9 +22,27 @@ public:
         }
     }
 
-    double r() const { return m_r; }
+    double r() const override { return m_r; }
     double q() const { return m_q; }
     double sigma() const { return m_sigma; }
+
+    // ---- PathModel promise, used by Monte Carlo ----
+    PathState initial_state(double spot) const override
+    {
+        PathState state;
+        state.log_spot = std::log(spot);
+        return state;
+    }
+
+    std::size_t normals_per_step() const override { return 1; }
+
+    void step(PathState& state, double dt, const double* z) const override
+    {
+        // The exact log step from _log_paths in monte_carlo.py:
+        // ln S  +=  (r - q - 0.5 sigma^2) dt  +  sigma sqrt(dt) z[0]
+        state.log_spot += (m_r - m_q - 0.5 * m_sigma * m_sigma) * dt + m_sigma * std::sqrt(dt) * z[0];
+        // (void)state; (void)dt; (void)z;   
+    }
 
 private:
     double m_r;
