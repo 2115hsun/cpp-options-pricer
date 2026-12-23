@@ -56,25 +56,35 @@ MCResult MonteCarloEngine::price(const PathModel& model, const EuropeanOption& o
                 z[k] = rng.normal();
                 z_neg[k] = -z[k];
             }
-            // TODO A: step `path` with z.data().
-            //         If m_antithetic, also step `mirror` with z_neg.data().
+            // step `path` with z.data().
+            // If m_antithetic, also step `mirror` with z_neg.data().
+            model.step(path, dt, z.data());
+            if (m_antithetic) {
+                model.step(mirror, dt, z_neg.data());
+            }
         }
 
-        // TODO B: sample = payoff of `path`; remember path.log_spot is ln S.
+        // Sample = payoff of `path`; remember path.log_spot is ln S.
         //         If m_antithetic, sample = average of the two payoffs.
         //         Then multiply by the discount factor.
-        double sample = 0.0;
+        double sample = option.payoff(std::exp(path.log_spot));
+        if (m_antithetic) {
+            sample = 0.5 * (sample + option.payoff(std::exp(mirror.log_spot)));
+        }
+        sample *= discount;
 
-        // TODO C: update the running mean and sum of squares (Welford):
+        // Update the running mean and sum of squares (Welford):
         //   delta      = sample - mean
         //   mean       = mean + delta / (i + 1)
         //   sum_sq_dev = sum_sq_dev + delta * (sample - mean)     <- the NEW mean
-        (void)sample;
+        const double delta = sample - mean;
+        mean += delta / static_cast<double>(i + 1);
+        sum_sq_dev += delta * (sample - mean);   // the NEW mean
     }
 
-    // TODO D: variance  = sum_sq_dev / (n_samples - 1)
-    //         std_error = sqrt(variance / n_samples)
-    const double std_error = 0.0;
+    // Variance and standard error (Welford):
+    const double variance = sum_sq_dev / static_cast<double>(n_samples - 1);
+    const double std_error = std::sqrt(variance / static_cast<double>(n_samples));
 
     return {mean, std_error, m_n_paths};
 }
