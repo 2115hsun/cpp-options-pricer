@@ -13,8 +13,9 @@ public:
     BlackScholes(double r, double q, double sigma)
         : m_r(r), m_q(q), m_sigma(sigma)
     {
-        // TODO: same check as the Python __post_init__.
-        // Throw std::invalid_argument; pybind11 turns it into a Python ValueError.
+        if (!(sigma > 0.0)) { // This is the python equivalent check for not sigma < 0 so it also catches NaN values
+            throw std::invalid_argument("sigma must be positive"); 
+        }
     }
 
     double r() const { return m_r; }
