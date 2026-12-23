@@ -13,6 +13,8 @@
 #include "models/interfaces.hpp"
 #include "util/random.hpp"
 #include "version.hpp"
+#include "util/tridiagonal.hpp"
+#include "engines/crank_nicolson.hpp"
 
 namespace py = pybind11;
 
@@ -77,4 +79,16 @@ PYBIND11_MODULE(pricer, m)
           },
           py::arg("seed"), py::arg("n"),
           "n standard normal draws from a given seed.");
+
+    // ---- Tridiagonal solver --------------------------------------------
+    m.def("solve_tridiagonal", &pricer::solve_tridiagonal,
+          py::arg("lower"), py::arg("diag"), py::arg("upper"), py::arg("rhs"),
+          "Solve a tridiagonal system using the Thomas algorithm.");
+
+    // ---- Crank-Nicolson engine -----------------------------------------
+    py::class_<pricer::CrankNicolsonEngine>(m, "CrankNicolsonEngine")
+        .def(py::init<std::size_t, std::size_t, double, std::size_t>(),
+             py::arg("n_space"), py::arg("n_time"), py::arg("width")=5.0, py::arg("rannacher_steps") = 4)
+        .def("price", &pricer::CrankNicolsonEngine::price,
+             py::arg("model"), py::arg("option"), py::arg("spot"));
 }
