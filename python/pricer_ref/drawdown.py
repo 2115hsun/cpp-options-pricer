@@ -23,4 +23,12 @@ def simulate_drawdown(mu, sigma, d, dt, horizon, n, seed=0):
 
     return tau, peak
 
+
+BETA = 0.5826 # Broadie, Glasserman adjustment factor for discrete monitoring
+
+def adjusted_threshold(d, sigma, dt):
+    """Return the adjusted threshold for discrete monitoring."""
+    return d - BETA * sigma * np.sqrt(dt)
+
+
     
