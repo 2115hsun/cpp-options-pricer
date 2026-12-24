@@ -15,10 +15,10 @@ public:
     EuropeanOption(double strike, double maturity, OptionType kind)
         : m_strike(strike), m_maturity(maturity), m_kind(kind)
     {
-        if (!(strike > 0.0)) {
+        if (!(strike > 0.0)) { // Same check as in python, strike must be positive
             throw std::invalid_argument("strike must be positive, got " + std::to_string(strike));
         }
-        if (!(maturity > 0.0)) {
+        if (!(maturity > 0.0)) { // Same check as in python, maturity must be positive
             throw std::invalid_argument("maturity must be positive, got " + std::to_string(maturity));
         }
     }
@@ -30,7 +30,7 @@ public:
     // Payoff at maturity for one terminal price.
     double payoff(double S) const
     {
-        return std::max(static_cast<int>(m_kind) * (S - m_strike), 0.0);
+        return std::max(static_cast<int>(m_kind) * (S - m_strike), 0.0); 
     }
 
 private:

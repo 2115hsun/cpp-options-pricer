@@ -10,7 +10,7 @@ namespace pricer {
 // n(x) = exp(-x^2 / 2) / sqrt(2 pi)
 inline double norm_pdf(double x)
 {
-    return std::exp(-x * x / 2) / std::sqrt(2 * kPi);
+    return std::exp(-x * x / 2) / std::sqrt(2.0 * kPi);
 
 }
 
@@ -18,7 +18,7 @@ inline double norm_pdf(double x)
 inline double norm_cdf(double x)
 {
     // Compute the standard normal cumulative distribution function using the complementary error function
-    return 0.5 * std::erfc(-x / std::sqrt(2));
+    return 0.5 * std::erfc(-x / std::sqrt(2.0));
 }
 
 } // namespace pricer
