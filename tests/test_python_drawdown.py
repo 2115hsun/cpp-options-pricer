@@ -1,6 +1,6 @@
 import numpy as np
 
-from pricer_ref.drawdown import beta, simulate_drawdown, adjusted_threshold
+from pricer_ref.drawdown import BETA, simulate_drawdown, adjusted_threshold
 from pricer_ref.closed_forms import lehoczky_mean_max, taylor_laplace
 
 mu, sigma, d, lam = 0.05, 0.3, 0.2, 1.0
@@ -27,11 +27,11 @@ def test_uncorrected_time_is_biased_low():
 
     exact = taylor_laplace(lam, mu, sigma, d)
     assert exact - y.mean() > 10 * se
-
+    
 def test_corrected_peak_matches_lehoczky():
     trigger = adjusted_threshold(d, sigma, dt)
     _, peak = simulate_drawdown(mu, sigma, trigger, dt, horizon=horizon, n=n)
-    peak_mean = np.nanmean(peak) + beta * sigma * np.sqrt(dt)
+    peak_mean = np.nanmean(peak) + BETA * sigma * np.sqrt(dt)
     se = np.nanstd(peak, ddof=1) / np.sqrt(n)
 
     exact = lehoczky_mean_max(mu, sigma, d)

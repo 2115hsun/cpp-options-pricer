@@ -28,7 +28,7 @@ BETA = 0.5826 # Broadie, Glasserman adjustment factor for discrete monitoring
 
 def adjusted_threshold(d, sigma, dt):
     """Return the adjusted threshold for discrete monitoring."""
-    return d - BETA * sigma * np.sqrt(dt)
+    return d - 2 * BETA * sigma * np.sqrt(dt)
 
 
     
