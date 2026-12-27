@@ -64,6 +64,12 @@ def test_times_land_on_the_grid():
     assert np.allclose(tau / DT, np.round(tau / DT))
 
 
+def test_last_step_counts():
+    """With a horizon of one step, that one step must still be taken."""
+    tau, _ = simulate(1e-9, horizon=DT, n_paths=1_000)
+    assert np.isfinite(tau).any()
+
+
 def test_unfinished_paths():
     """A huge drawdown never happens: tau is infinity and peak is NaN."""
     tau, peak = simulate(50.0, horizon=0.1, n_paths=100)
