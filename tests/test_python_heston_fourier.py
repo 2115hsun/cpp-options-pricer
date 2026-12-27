@@ -8,8 +8,6 @@ from pricer_ref.engines.heston_monte_carlo import HestonMonteCarloEngine
 from pricer_ref.instruments import EuropeanOption, OptionType
 from pricer_ref.models import BlackScholes, Heston
 
-# Delete this line when you start on heston_fourier.py.
-pytestmark = pytest.mark.skip(reason="Fourier engine not written yet")
 
 MILD = dict(r=0.05, q=0.02, v0=0.09, kappa=2.0, theta=0.04, xi=0.3, rho=-0.6)
 HARD = dict(r=0.0, q=0.0, v0=0.0175, kappa=1.5768, theta=0.0398, xi=0.5751, rho=-0.5711)
