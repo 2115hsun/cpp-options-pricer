@@ -10,6 +10,7 @@
 #include "engines/monte_carlo.hpp"
 #include "instruments/european.hpp"
 #include "models/black_scholes.hpp"
+#include "models/heston.hpp"
 #include "models/interfaces.hpp"
 #include "util/random.hpp"
 #include "version.hpp"
@@ -32,6 +33,11 @@ PYBIND11_MODULE(pricer, m)
         .def_property_readonly("r", &pricer::BlackScholes::r) // Read-only property for r
         .def_property_readonly("q", &pricer::BlackScholes::q) // Read-only property for q
         .def_property_readonly("sigma", &pricer::BlackScholes::sigma); // Read-only property for sigma
+
+    py::class_<pricer::Heston, pricer::PathModel>(m, "Heston")
+        .def(py::init<double, double, double, double, double, double, double>(),
+             py::arg("r"), py::arg("q"), py::arg("v0"), py::arg("kappa"),
+             py::arg("theta"), py::arg("xi"), py::arg("rho"));
 
     // ---- Instruments ---------------------------------------------------
     py::enum_<pricer::OptionType>(m, "OptionType")
