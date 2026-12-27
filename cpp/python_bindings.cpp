@@ -15,6 +15,7 @@
 #include "version.hpp"
 #include "util/tridiagonal.hpp"
 #include "engines/crank_nicolson.hpp"
+#include "engines/drawdown.hpp"
 
 namespace py = pybind11;
 
@@ -91,4 +92,18 @@ PYBIND11_MODULE(pricer, m)
              py::arg("n_space"), py::arg("n_time"), py::arg("width")=5.0, py::arg("rannacher_steps") = 4)
         .def("price", &pricer::CrankNicolsonEngine::price,
              py::arg("model"), py::arg("option"), py::arg("spot"));
+
+    // ---- Drawdown simulation -------------------------------------------
+    py::class_<pricer::DrawdownResult>(m, "DrawdownResult")
+        .def_readonly("tau", &pricer::DrawdownResult::tau)
+        .def_readonly("peak", &pricer::DrawdownResult::peak);
+
+    m.def("adjusted_threshold", &pricer::adjusted_threshold,
+          py::arg("d"), py::arg("sigma"), py::arg("dt"),
+          "Drawdown trigger corrected for checking only every dt.");
+
+    m.def("simulate_drawdown", &pricer::simulate_drawdown,
+          py::arg("model"), py::arg("d"), py::arg("dt"), py::arg("horizon"),
+          py::arg("n_paths"), py::arg("seed") = 0,
+          "First time ln S falls d below its peak, and that peak, for every path.");
 }
