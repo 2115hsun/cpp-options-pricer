@@ -47,7 +47,7 @@ DrawdownResult simulate_drawdown(const PathModel& model, double d, double dt, do
         PathState state(model.initial_state(1.0)); // initial state for this path
         double running_max = state.log_spot; // initialize the running maximum for this path
 
-        for (std::size_t j = 1; j < n_steps; ++j) { // counter should start at 1, by the time we check the path has already taken one step
+        for (std::size_t j = 1; j <= n_steps; ++j) { // counter should start at 1, by the time we check the path has already taken one step
             for (std::size_t k = 0; k < z.size(); ++k) {
             z[k] = rng.normal();
             }

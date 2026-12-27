@@ -24,13 +24,26 @@ class HestonMonteCarloEngine:
     def simulate(self, model: Heston, maturity: float, spot: float):
         """Return (log_spot, variance) at maturity, one entry per path."""
         # Setup
+        rng = np.random.default_rng(self.seed)  # random number generator for the simulation
+        dt = maturity / self.n_steps
+        x = np.full(self.n_paths, np.log(spot))
+        v = np.full(self.n_paths, model.v0)
 
+        for _ in range(self.n_steps):
+            z1 = rng.normal(size=self.n_paths) # standard normal random numbers for the spot process
+            z2 = rng.normal(size=self.n_paths) # standard normal random numbers for the variance process
+            zv = model.rho*z1 + np.sqrt(1 - model.rho**2)*z2 
+            v_plus = np.maximum(v, 0.0)
+            x += (model.r - model.q - v_plus/2) * dt + np.sqrt(v_plus*dt) * z1
+            v += model.kappa * (model.theta - v_plus) * dt + model.xi * np.sqrt(v_plus * dt) * zv
 
-        # Loop over time steps
+        return x, v
 
-
-        raise NotImplementedError
 
     def price(self, model: Heston, option: EuropeanOption, spot: float) -> MCResult:
         """Discounted mean payoff and its standard error."""
-        raise NotImplementedError
+        x, _ = self.simulate(model, option.maturity, spot)
+        payoffs = option.payoff(np.exp(x))
+        price = np.exp(-model.r * option.maturity) * np.mean(payoffs)
+        std_error = np.exp(-model.r * option.maturity) * np.std(payoffs, ddof=1) / np.sqrt(len(payoffs))
+        return MCResult(price=price, std_error=std_error, n_paths=self.n_paths)
