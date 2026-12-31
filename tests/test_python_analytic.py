@@ -1,4 +1,4 @@
-"""Analytic Black-Scholes engine against the Level 9 reference values."""
+"""Analytic Black-Scholes engine against the reference values."""
 
 from math import exp
 
@@ -8,7 +8,6 @@ from pricer_ref.engines import analytic
 from pricer_ref.instruments import EuropeanOption, OptionType
 from pricer_ref.models import BlackScholes
 
-# Level 9 batches (stock options, so q = 0).
 # (T, K, sigma, r, S, call, put)
 BATCHES = [
     (0.25, 65.0, 0.30, 0.08, 60.0, 2.13337, 5.84628),
@@ -18,7 +17,7 @@ BATCHES = [
 ]
 
 @pytest.mark.parametrize("T, K, sigma, r, S, call, put", BATCHES)
-def test_prices_match_level9(T, K, sigma, r, S, call, put):
+def test_prices_match(T, K, sigma, r, S, call, put):
     model = BlackScholes(sigma=sigma, r=r, q=0.0)
     call_option = EuropeanOption(strike=K, maturity=T, kind=OptionType.CALL)
     put_option = EuropeanOption(strike=K, maturity=T, kind=OptionType.PUT)
@@ -29,7 +28,7 @@ def test_prices_match_level9(T, K, sigma, r, S, call, put):
 
 @pytest.mark.parametrize("T, K, sigma, r, S, call, put", BATCHES)
 def test_put_call_parity(T, K, sigma, r, S, call, put):
-    # TODO: C - P = S e^{-qT} - K e^{-rT}
+    # C - P = S e^{-qT} - K e^{-rT}
     model = BlackScholes(sigma=sigma, r=r, q=0.0)
     call_option = EuropeanOption(strike=K, maturity=T, kind=OptionType.CALL)
     put_option = EuropeanOption(strike=K, maturity=T, kind=OptionType.PUT)
@@ -39,9 +38,9 @@ def test_put_call_parity(T, K, sigma, r, S, call, put):
 
 
 def test_delta_futures_option():
-    # Level 9 Group A: K=100, S=105, T=0.5, r=0.1, b=0 (so q=r), sigma=0.36
+    # Group A: K=100, S=105, T=0.5, r=0.1, b=0 (so q=r), sigma=0.36
     # Expected: call delta 0.5946, put delta -0.3566
-    # TODO: build the model and the options, compare deltas with expected values
+    # build the model and the options, compare deltas with expected values
     model = BlackScholes(sigma=0.36, r=0.1, q=0.1)  # b=0 => q=r
     call_option = EuropeanOption(strike=100, maturity=0.5, kind=OptionType.CALL)
     put_option = EuropeanOption(strike=100, maturity=0.5, kind=OptionType.PUT)
@@ -52,7 +51,7 @@ def test_delta_futures_option():
 
 
 def test_gamma_matches_central_difference():
-    # TODO: (V(S+h) - 2V(S) + V(S-h)) / h^2 with h = 0.01
+    # (V(S+h) - 2V(S) + V(S-h)) / h^2 with h = 0.01
     h = 0.01
     model = BlackScholes(sigma=0.36, r=0.1, q=0.1)
     option = EuropeanOption(strike=100, maturity=0.5, kind=OptionType.CALL)

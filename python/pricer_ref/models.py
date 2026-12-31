@@ -14,7 +14,7 @@ class BlackScholes:
         dS = (r - q) S dt + sigma S dW
 
     r     : continuously compounded risk-free rate
-    q     : continuous dividend yield (Level 9's cost of carry is b = r - q)
+    q     : continuous dividend yield
     sigma : volatility
     """
 

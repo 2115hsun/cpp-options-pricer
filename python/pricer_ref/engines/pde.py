@@ -1,7 +1,5 @@
 """Crank-Nicolson finite-difference engine for Black-Scholes.
-
-Build guide, section 2.6. Solves the pricing PDE in log-price x = ln S and
-time to maturity tau = T - t, on a uniform grid centered on ln(spot).
+.
 """
 
 import numpy as np

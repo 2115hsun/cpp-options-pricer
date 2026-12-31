@@ -1,7 +1,4 @@
 """Closed-form Black-Scholes engine.
-
-Formulas: build guide, section 2.4. This engine is the reference that every
-numerical engine is tested against, so clarity matters more than speed.
 """
 
 from math import exp, log, sqrt

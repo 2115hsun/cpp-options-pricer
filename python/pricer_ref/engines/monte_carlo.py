@@ -1,7 +1,4 @@
 """Monte Carlo engine for Black-Scholes.
-
-Build guide, section 2.5. Simulates log-price paths exactly (no Euler bias),
-returns a price together with its standard error.
 """
 
 from dataclasses import dataclass
@@ -23,7 +20,7 @@ class MCResult:
 
 class MonteCarloEngine:
     def __init__(self, n_paths: int, n_steps: int = 1, seed: int = 0, antithetic: bool = True):
-        # TODO: validate inputs (what must be true of n_paths when antithetic=True?)
+        # validate inputs (what must be true of n_paths when antithetic=True?)
         if antithetic and n_paths % 2 != 0:
             raise ValueError(f"n_paths must be even when antithetic=True, got {n_paths}")
         if not n_paths > 0:
