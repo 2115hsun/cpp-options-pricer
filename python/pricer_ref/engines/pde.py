@@ -1,6 +1,4 @@
-"""Crank-Nicolson finite-difference engine for Black-Scholes.
-.
-"""
+"""Crank-Nicolson finite-difference engine for Black-Scholes, in log-price."""
 
 import numpy as np
 from scipy.linalg import solve_banded

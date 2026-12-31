@@ -1,4 +1,4 @@
-// Closed-form Black-Scholes engine. 
+// Closed-form Black-Scholes engine.
 #include "engines/analytic.hpp"
 
 #include <cmath>

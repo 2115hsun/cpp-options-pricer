@@ -121,7 +121,7 @@ You need Python 3.10 or later and a C++17 compiler (on Windows, the MSVC Build T
 ```bash
 git clone https://github.com/2115hsun/cpp-options-pricer.git
 cd cpp-options-pricer
-pip install pybind11 scikit-build-core cmake ninja numpy pytest
+pip install pybind11 scikit-build-core cmake ninja numpy scipy pytest
 pip install -e . --no-build-isolation
 python -m pytest
 ```

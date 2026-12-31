@@ -11,7 +11,7 @@ from pricer_ref.models import BlackScholes, Heston
 CALL = EuropeanOption(strike=100.0, maturity=1.0, kind=OptionType.CALL)
 PUT = EuropeanOption(strike=100.0, maturity=1.0, kind=OptionType.PUT)
 
-# The numbers from the worked example, but starting above the average variance.
+# A mild case that starts above the average variance.
 MILD = dict(r=0.05, q=0.0, v0=0.09, kappa=2.0, theta=0.04, xi=0.3, rho=-0.6)
 
 # Published test case: v hits zero often, so truncation matters.

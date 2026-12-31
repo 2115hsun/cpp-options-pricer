@@ -23,7 +23,6 @@ def test_prices_match(T, K, sigma, r, S, call, put):
     put_option = EuropeanOption(strike=K, maturity=T, kind=OptionType.PUT)
     assert analytic.price(model, call_option, S) == pytest.approx(call, abs=1e-4)
     assert analytic.price(model, put_option, S) == pytest.approx(put, abs=1e-4)
-    # raise NotImplementedError
 
 
 @pytest.mark.parametrize("T, K, sigma, r, S, call, put", BATCHES)

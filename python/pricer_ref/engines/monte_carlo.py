@@ -1,5 +1,4 @@
-"""Monte Carlo engine for Black-Scholes.
-"""
+"""Monte Carlo engine for Black-Scholes, using the exact log-price step."""
 
 from dataclasses import dataclass
 

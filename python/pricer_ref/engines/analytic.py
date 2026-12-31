@@ -1,5 +1,4 @@
-"""Closed-form Black-Scholes engine.
-"""
+"""Closed-form Black-Scholes engine: the reference for the numerical engines."""
 
 from math import exp, log, sqrt
 

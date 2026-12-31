@@ -26,7 +26,6 @@ PYBIND11_MODULE(pricer, m)
     m.attr("__version__") = pricer::version;
 
     // ---- Models --------------------------------------------------------
-    // Worked example: a C++ class with a constructor and read-only properties.
     py::class_<pricer::PathModel>(m, "PathModel");   // so Python knows BlackScholes is a PathModel
     py::class_<pricer::BlackScholes, pricer::PathModel>(m, "BlackScholes")
         .def(py::init<double, double, double>(), py::arg("r"), py::arg("q"), py::arg("sigma"))
@@ -50,8 +49,6 @@ PYBIND11_MODULE(pricer, m)
         .def_property_readonly("maturity", &pricer::EuropeanOption::maturity) // Read-only property for maturity
         .def_property_readonly("kind", &pricer::EuropeanOption::kind) // Read-only property for kind
         .def("payoff", &pricer::EuropeanOption::payoff, py::arg("S"));
-    //   constructor (strike, maturity, kind), properties strike / maturity / kind,
-    //   and .def("payoff", &pricer::EuropeanOption::payoff, py::arg("S"))
 
     // ---- Engines -------------------------------------------------------
     m.def("analytic_price", &pricer::analytic::price,

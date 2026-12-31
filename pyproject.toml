@@ -9,10 +9,10 @@ description = "Option pricing library: C++ core with pybind11 bindings, checked 
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
-dependencies = ["numpy"]
+dependencies = ["numpy", "scipy"]
 
 [project.optional-dependencies]
-dev = ["pytest", "scipy", "matplotlib", "jupyter"]
+dev = ["pytest", "matplotlib", "plotly", "nbformat", "jupyter"]
 
 [tool.scikit-build]
 minimum-version = "build-system.requires"
